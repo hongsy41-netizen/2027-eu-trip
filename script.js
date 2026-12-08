@@ -420,7 +420,7 @@ const FALLBACK_DATA = {
       "to": "BUD 공항",
       "km": "20",
       "nights": "—",
-      "note": "렌트 반납 → ✈ 13:00 출발",
+      "note": "볼트/택시 공항 이동 → ✈ 12:30 출발 (MU602)",
       "country": "HU"
     }
   ],
@@ -480,17 +480,17 @@ const FALLBACK_DATA = {
     "BUD"
   ],
   "rental": {
-    "carType": "토요타 프로에이스 (7인승+)",
-    "pickup": "부다페스트 리스트 페렌츠 국제공항 (BUD)",
-    "dropoff": "동일 지점 (BUD)",
-    "period": "7/17 (토) 08:00 → 8/6 (금) 13:00 · 21일",
-    "freeCancel": "2027/7/15 08:00 이전 (현지시간)",
-    "confirmation": "1시간 이내 확정",
-    "payment": "온라인 선결제",
-    "totalPrice": "미정",
+    "carType": "Hertz (P1) Ford Tourneo Custom 또는 동급 (9인승 · 자동 · 무제한 km)",
+    "pickup": "부다페스트 공항 터미널 2 (BUDT53 · +36 1 296 0996)",
+    "dropoff": "동일 지점 (BUDT53)",
+    "period": "7/18 (일) 09:00 → 8/3 (화) 18:00 · 16일 (예약번호 L795EECC071)",
+    "freeCancel": "픽업 시간 전 언제든 무료 취소",
+    "confirmation": "예약 확정 (L795EECC071 · Five Star)",
+    "payment": "인수 시 현지 결제",
+    "totalPrice": "€2,139.65 (약 ₩3,053,606)",
     "priceBreakdown": [],
-    "insuranceWarning": "보장이 기본 ₩8,049,325 미만만 커버. 슈페리어 보장으로 낮췄지만 사고 시 산악구간 접수 리스크. 자기부담금 0원(풀커버리지) 추가 여부 인수 시점 확인 권장.",
-    "capacityWarning": "5인 + 23kg 수하물 5개 → 프로에이스급 적당. 3번째 열도 짐으로 쓰거나 길이 확보 확인. 국경 통행 수수료 별도인지 확인."
+    "insuranceWarning": "기본 CDW/TP 포함(자기부담금 약 €2,400) → 카운터 SuperCover 추가 권장. 9인승 밴 전고(~1.9m)로 지하주차장 주의.",
+    "capacityWarning": "4개국(HU·AT·CZ·IT) 국경 통과 카운터 신고(€44.45 · 미신고 시 위약금 €508). 실물 신용카드 2장 · 국제운전면허증(B등급)+한국면허+여권 지참."
   },
   "accommodations": [
     {
@@ -628,11 +628,11 @@ const FALLBACK_DATA = {
       },
       {
         "id": "rental",
-        "name": "렌트카 (21일)",
+        "name": "렌트카 (16일)",
         "icon": "🚐",
-        "amount": 0,
-        "confirmed": false,
-        "note": "토요타 프로에이스 · BUD in/out · 미정"
+        "amount": 3053606,
+        "confirmed": true,
+        "note": "Hertz 9인승 오토 (L795EECC071) · €2,139.65 · BUD 7/18~8/3"
       },
       {
         "id": "accommodation",

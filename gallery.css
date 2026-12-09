@@ -1,0 +1,98 @@
+/* ==========================================================================
+   숙소 사진 갤러리 + 라이트박스 (2026-12-09)
+   ========================================================================== */
+.stay-gallery-wrap{margin:6px 0 4px}
+.stay-gallery-title{
+  font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 6px;
+}
+.stay-gallery-note{margin:0 0 16px;font-size:13.5px;line-height:1.6}
+.stay-gallery{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+}
+.stay-card{
+  margin:0;display:flex;flex-direction:column;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;
+}
+.stay-card__hero{
+  all:unset;display:block;position:relative;cursor:zoom-in;
+  aspect-ratio:4/3;background:var(--paper-3);overflow:hidden;
+}
+.stay-card__hero img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.stay-card__hero:hover img{transform:scale(1.04)}
+.stay-card__hero:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.stay-card__count{
+  position:absolute;right:8px;bottom:8px;
+  background:rgba(26,23,20,.72);color:#fff;font-size:11.5px;font-weight:600;
+  letter-spacing:.02em;padding:2px 7px;border-radius:999px;line-height:1.5;
+}
+.stay-card__body{display:flex;flex-direction:column;gap:3px;padding:11px 13px 9px}
+.stay-card__city{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.01em}
+.stay-card__city .dim{font-weight:500}
+.stay-card__name{font-size:14px;line-height:1.4;font-weight:600;color:var(--ink)}
+.stay-card__src{font-size:11.5px;color:var(--muted)}
+.stay-thumbs{
+  display:flex;gap:6px;overflow-x:auto;padding:0 11px 11px;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+}
+.stay-thumbs::-webkit-scrollbar{height:5px}
+.stay-thumbs::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:999px}
+.stay-thumb{
+  all:unset;flex:0 0 54px;height:40px;cursor:zoom-in;overflow:hidden;
+  border-radius:2px;border:1px solid var(--line);background:var(--paper-3);
+}
+.stay-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.stay-thumb:hover{border-color:var(--line-2);opacity:.92}
+.stay-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* ---------- lightbox ---------- */
+.lb{
+  position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+  background:rgba(20,16,12,.94);padding:24px;
+}
+.lb[open],.lb.is-open{display:flex}
+.lb__fig{margin:0;max-width:min(1100px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb__img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:2px;background:#000}
+.lb__cap{color:#EDE6DA;font-size:13px;letter-spacing:.01em;text-align:center}
+.lb__cap b{color:#fff;font-weight:600}
+.lb__btn{
+  all:unset;position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.lb__btn:hover{background:rgba(255,255,255,.26)}
+.lb__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lb__prev{left:16px}
+.lb__next{right:16px}
+.lb__close{
+  all:unset;position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;
+  cursor:pointer;background:rgba(255,255,255,.14);color:#fff;font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+.lb__close:hover{background:rgba(255,255,255,.26)}
+body.lb-open{overflow:hidden}
+
+@media (max-width:980px){
+  .stay-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
+@media (max-width:720px){
+  .stay-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stay-card__name{font-size:13px}
+  .stay-card__body{padding:9px 10px 7px}
+  .stay-thumbs{padding:0 10px 10px}
+  .stay-thumb{flex:0 0 46px;height:34px}
+  .lb{padding:10px}
+  .lb__btn{width:38px;height:38px;font-size:18px}
+  .lb__prev{left:6px}.lb__next{right:6px}
+  .lb__img{max-height:72vh}
+}
+@media (max-width:420px){
+  .stay-gallery{grid-template-columns:1fr}
+  .stay-card{flex-direction:row;flex-wrap:wrap}
+  .stay-card__hero{flex:1 1 100%}
+}
+@media print{
+  .stay-gallery{display:none}
+}
